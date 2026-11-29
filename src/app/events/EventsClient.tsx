@@ -22,6 +22,8 @@ const StageCarousel = dynamic(() => import("@/components/StageCarousel"), { ssr:
 
 const logo = "/assets/logo.png";
 
+const BLANK_CARD: StageItem = { title: "", description: "", image: [] };
+
 const logoMask = {
   WebkitMaskImage: `url(${logo})`,
   WebkitMaskSize: "contain",
@@ -140,12 +142,10 @@ export default function EventsClient({ items }: { items: StageItem[] }) {
           </p>
         </motion.section>
 
-        {/* Event cards */}
-        {items.length > 0 && (
-          <section id="event-cards" className="py-16 md:py-24 relative z-10">
-            <StageCarousel items={items} Icon={CalendarDays} />
-          </section>
-        )}
+        {/* Event cards (a single blank card until entries are added in Sanity) */}
+        <section id="event-cards" className="py-16 md:py-24 relative z-10">
+          <StageCarousel items={items.length > 0 ? items : [BLANK_CARD]} Icon={CalendarDays} />
+        </section>
 
         <Divider />
 

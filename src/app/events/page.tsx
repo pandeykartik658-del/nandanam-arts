@@ -1,7 +1,6 @@
 import EventsClient from "./EventsClient";
 import type { StageItem } from "@/components/StageCarousel";
 import { getOtherEvents } from "@/sanity/client";
-import { getSplitEvents } from "@/lib/events";
 
 export const revalidate = 60;
 
@@ -18,32 +17,14 @@ const formatDate = (date: string) =>
 export default async function EventsPage() {
   const otherEvents = await getOtherEvents();
 
-  let items: StageItem[];
-
-  if (otherEvents && otherEvents.length > 0) {
-    // One card per "Other Events" entry in Sanity, with its photo gallery
-    items = otherEvents.map((e: any) => ({
-      title: e.title,
-      description: e.text || "",
-      image: e.images || [],
-      eyebrow: e.date ? formatDate(e.date) : "Event",
-      meta: e.location,
-    }));
-  } else {
-    // Fallback until entries are added: past event posters
-    const { past } = await getSplitEvents();
-    items = past.map((e) => {
-      const date = `${e.day} ${e.month} ${e.year}`;
-      const details = [e.description, `Venue: ${e.location}`].filter(Boolean).join(" — ");
-      return {
-        title: e.title || date,
-        description: details,
-        image: e.rawImage || e.image,
-        eyebrow: e.title ? date : "Past Event",
-        meta: e.time,
-      };
-    });
-  }
+  // One card per "Other Events" entry in Sanity, with its photo gallery
+  const items: StageItem[] = (otherEvents || []).map((e: any) => ({
+    title: e.title,
+    description: e.text || "",
+    image: e.images || [],
+    eyebrow: e.date ? formatDate(e.date) : "Event",
+    meta: e.location,
+  }));
 
   return <EventsClient items={items} />;
 }
