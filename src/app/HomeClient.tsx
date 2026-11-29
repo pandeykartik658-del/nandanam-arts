@@ -39,6 +39,7 @@ const navCards = [
   { label: "Nandanam Center for Arts", link: "/teaching" },
   { label: "Leela: A Festival of Arts", link: "/leela" },
   { label: "Other Events", link: "/events" },
+  { label: "Past Events", link: "/past-events" },
 ];
 
 const NavTiltCard = ({ item, i, onNavigate }: { item: typeof navCards[0]; i: number; onNavigate: (link: string) => void }) => {
@@ -255,7 +256,7 @@ export default function HomeClient({ upcomingEvents, aboutData }: HomeClientProp
 
 
 
-      <section id="heritage" className="max-w-[800px] mx-auto px-6 py-6 text-center">
+      <section id="heritage" className="max-w-[1100px] mx-auto px-6 py-6 text-center">
         <motion.div
           className="w-[1px] h-[30px] mx-auto mb-6"
           style={{ background: "linear-gradient(180deg, transparent, hsl(320 55% 55%), transparent)" }}
@@ -273,7 +274,7 @@ export default function HomeClient({ upcomingEvents, aboutData }: HomeClientProp
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
             {navCards.map((item, i) => (
               <NavTiltCard key={item.label} item={item} i={i} onNavigate={handleTransition} />
             ))}
