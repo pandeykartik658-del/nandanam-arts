@@ -61,6 +61,24 @@ export async function getEvents() {
   return client.fetch(query);
 }
 
+export async function getOtherEvents() {
+  const query = `*[_type == "otherEvent"] | order(coalesce(date, _createdAt) desc) {
+    _id,
+    title,
+    date,
+    location,
+    text,
+    images[] {
+      ...,
+      asset->{
+        ...,
+        metadata
+      }
+    }
+  }`;
+  return client.fetch(query);
+}
+
 export async function getChambers() {
   const query = `*[_type == "chamber"] | order(_createdAt asc) {
     _id,

@@ -6,7 +6,8 @@ import { workshop } from "./workshop";
 import { about } from "./about";
 import { teaching } from "./teaching";
 import { leelaAnnouncement } from "./leelaAnnouncement";
+import { otherEvent } from "./otherEvent";
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [edition, event, chamber, workshop, about, teaching, leelaAnnouncement],
+  types: [edition, event, chamber, workshop, about, teaching, leelaAnnouncement, otherEvent],
 };
