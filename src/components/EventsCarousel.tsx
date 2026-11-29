@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import { optimizeImage, getBlurDataURL } from "@/utils/image";
+import { optimizeImage, getBlurDataURL, loaderFor } from "@/utils/image";
 
 const dancer1 = "/assets/dancer1.jpg";
 const dancer2 = "/assets/dancer2.jpg";
@@ -62,6 +62,7 @@ export default function EventsCarousel({ events }: EventsCarouselProps) {
           <div className="relative w-full max-w-[450px] aspect-[3/4] sm:aspect-auto sm:h-[450px] rounded-2xl overflow-hidden glow-wine mb-3 border-2 border-primary/40 flex justify-center bg-black/40">
             <Image 
               src={optimizeImage(event.image, 800)} 
+              loader={loaderFor(optimizeImage(event.image, 800))}
               alt="Event Poster" 
               fill
               sizes="(max-width: 768px) 100vw, 450px"

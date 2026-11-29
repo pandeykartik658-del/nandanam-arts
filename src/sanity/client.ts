@@ -32,10 +32,7 @@ export async function getEditions() {
     text,
     images[] {
       ...,
-      asset->{
-        ...,
-        metadata
-      }
+      asset->{ _id, url, metadata { lqip } }
     }
   }`;
   return client.fetch(query);
@@ -50,10 +47,7 @@ export async function getEvents() {
     description,
     image {
       ...,
-      asset->{
-        ...,
-        metadata
-      }
+      asset->{ _id, url, metadata { lqip } }
     },
     link,
     category
@@ -68,10 +62,7 @@ export async function getOtherEvents() {
     text,
     images[] {
       ...,
-      asset->{
-        ...,
-        metadata
-      }
+      asset->{ _id, url, metadata { lqip } }
     }
   }`;
   return client.fetch(query);
@@ -84,10 +75,7 @@ export async function getChambers() {
     text,
     images[] {
       ...,
-      asset->{
-        ...,
-        metadata
-      }
+      asset->{ _id, url, metadata { lqip } }
     }
   }`;
   return client.fetch(query);
@@ -100,10 +88,7 @@ export async function getWorkshops() {
     text,
     images[] {
       ...,
-      asset->{
-        ...,
-        metadata
-      }
+      asset->{ _id, url, metadata { lqip } }
     }
   }`;
   return client.fetch(query);
@@ -121,17 +106,11 @@ export async function getTeachingContent() {
   const query = `*[_type == "teaching"][0] {
     danceImages[] {
       ...,
-      asset->{
-        ...,
-        metadata
-      }
+      asset->{ _id, url, metadata { lqip } }
     },
     musicImages[] {
       ...,
-      asset->{
-        ...,
-        metadata
-      }
+      asset->{ _id, url, metadata { lqip } }
     }
   }`;
   return client.fetch(query);

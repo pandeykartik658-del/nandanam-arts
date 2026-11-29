@@ -5,7 +5,7 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Sparkles, X, ZoomIn } from "lucide-react";
 import MagneticButton from "./MagneticButton";
 import Image from "next/image";
-import { optimizeImage, getBlurDataURL } from "@/utils/image";
+import { optimizeImage, getBlurDataURL, loaderFor } from "@/utils/image";
 
 export interface StageItem {
   title: string;
@@ -23,6 +23,9 @@ interface StageCarouselProps {
 }
 
 const WORD_LIMIT = 12;
+
+// Card is max-w-md/lg (up to 512px wide); full width on phones
+const CARD_SIZES = "(max-width: 768px) 100vw, 512px";
 
 export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon }: StageCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -266,9 +269,10 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
                           {itemImages[photoIdx] && (
                             <Image 
                               src={optimizeImage(itemImages[photoIdx], 1600)} 
+                              loader={loaderFor(optimizeImage(itemImages[photoIdx], 1600))}
                               alt={item.title || "Performance"}
                               fill
-                              sizes="(max-width: 768px) 100vw, 800px"
+                              sizes={CARD_SIZES}
                               placeholder="blur"
                               blurDataURL={getBlurDataURL(itemImages[photoIdx])}
                               style={{ 
@@ -285,9 +289,10 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
                           {itemImages[0] && (
                             <Image 
                               src={optimizeImage(itemImages[0], 1600)} 
+                              loader={loaderFor(optimizeImage(itemImages[0], 1600))}
                               alt={item.title || "Performance"}
                               fill
-                              sizes="(max-width: 768px) 100vw, 800px"
+                              sizes={CARD_SIZES}
                               placeholder="blur"
                               blurDataURL={getBlurDataURL(itemImages[0])}
                               style={{ 
@@ -301,6 +306,19 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
                         </div>
                       )}
                     </AnimatePresence>
+                    {isCenter && hasMultipleImages && itemImages[(photoIdx + 1) % itemImages.length] && (
+                      <Image
+                        key={`preload-${(photoIdx + 1) % itemImages.length}`}
+                        src={optimizeImage(itemImages[(photoIdx + 1) % itemImages.length], 1600)}
+                        loader={loaderFor(optimizeImage(itemImages[(photoIdx + 1) % itemImages.length], 1600))}
+                        alt=""
+                        aria-hidden="true"
+                        fill
+                        sizes={CARD_SIZES}
+                        loading="eager"
+                        className="opacity-0 pointer-events-none -z-10"
+                      />
+                    )}
                   </div>
 
                   {/* Content Area */}
@@ -369,7 +387,7 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
                         gridAutoRows: "1fr",
                       }}
                     >
-                      {itemImages.filter(Boolean).map((img, i) => {
+                      {(isFlipped ? itemImages.filter(Boolean) : []).map((img, i) => {
                         const layout = bentoLayout[i] || { col: "auto", row: "auto" };
                         // Random subtle rotations for scattered feel
                         const rotation = i === 0 ? 0 : ((i % 2 === 0 ? 1 : -1) * (0.5 + (i % 3) * 0.3));
@@ -407,6 +425,7 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
                             {/* Image */}
                             <Image 
                               src={optimizeImage(img, 800)} 
+                              loader={loaderFor(optimizeImage(img, 800))}
                               alt={`${item.title} - Photo ${i+1}`}
                               fill
                               sizes="(max-width: 768px) 50vw, 30vw"
@@ -541,6 +560,7 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
             >
               <Image 
                 src={lightboxImg}
+                loader={loaderFor(lightboxImg)}
                 alt="Full size view"
                 fill
                 sizes="100vw"

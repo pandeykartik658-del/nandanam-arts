@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useRe
 import { useState, useEffect, useCallback, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
-import { optimizeImage, getBlurDataURL } from "@/utils/image";
+import { optimizeImage, getBlurDataURL, loaderFor } from "@/utils/image";
 
 const RotatingShowcase = ({ images, type }: { images: any[]; type: "dance" | "music" }) => {
   const [current, setCurrent] = useState(0);
@@ -90,6 +90,7 @@ const RotatingShowcase = ({ images, type }: { images: any[]; type: "dance" | "mu
               {images[current].src ? (
                 <Image 
                   src={optimizeImage(images[current].src, 800)} 
+                  loader={loaderFor(optimizeImage(images[current].src, 800))}
                   alt={images[current].caption} 
                   fill
                   sizes="(max-width: 640px) 100vw, 640px"
