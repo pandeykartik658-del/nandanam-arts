@@ -1,7 +1,8 @@
 import { getEvents, urlFor } from "@/sanity/client";
 import type { CarouselEvent } from "@/components/EventsCarousel";
 
-type DatedEvent = CarouselEvent & { dateObj: Date };
+// rawImage is the original Sanity image object (keeps its blur placeholder)
+type DatedEvent = CarouselEvent & { dateObj: Date; rawImage: any };
 
 // Fetches all events from Sanity and splits them into upcoming and past,
 // comparing against the full event date and time.
@@ -22,6 +23,7 @@ export async function getSplitEvents(): Promise<{ upcoming: DatedEvent[]; past: 
       category: e.category || "All",
       image: e.image ? urlFor(e.image).toString() : "/assets/dancer1.jpg",
       dateObj: d,
+      rawImage: e.image || null,
     };
   });
 
