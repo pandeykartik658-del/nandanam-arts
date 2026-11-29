@@ -9,17 +9,17 @@ export const metadata = {
 };
 
 export default async function EventsPage() {
-  const { upcoming } = await getSplitEvents();
+  const { past } = await getSplitEvents();
 
-  // One carousel card per upcoming event
-  const items: StageItem[] = upcoming.map((e) => {
+  // One carousel card per past event (newest first)
+  const items: StageItem[] = past.map((e) => {
     const date = `${e.day} ${e.month} ${e.year}`;
     const details = [e.description, `Venue: ${e.location}`].filter(Boolean).join(" — ");
     return {
       title: e.title || date,
       description: details,
       image: e.rawImage || e.image,
-      eyebrow: e.title ? date : "Upcoming Event",
+      eyebrow: e.title ? date : "Past Event",
       meta: e.time,
     };
   });

@@ -140,34 +140,12 @@ export default function EventsClient({ items }: { items: StageItem[] }) {
           </p>
         </motion.section>
 
-        {/* Upcoming Events */}
-        <section id="upcoming" className="py-16 md:py-24 relative z-10">
-          <div className="max-w-7xl mx-auto px-6 mb-10 md:mb-16 text-center flex flex-col items-center">
-            <div className="relative inline-block mb-4 w-full">
-              <span className="absolute inset-0 flex items-center justify-center font-display text-[10rem] sm:text-[15rem] md:text-[20rem] text-white/5 pointer-events-none -translate-y-12 select-none">◈</span>
-              <div className="relative z-10 flex flex-col items-center">
-                <h2 className="font-display text-4xl md:text-5xl tracking-[4px] text-gradient-wine">Upcoming Events</h2>
-              </div>
-            </div>
-            {items.length > 1 && (
-              <p className="font-luxury text-lg text-white/90 italic max-w-2xl mx-auto">
-                Use the arrows or swipe to browse.
-              </p>
-            )}
-          </div>
-
-          {items.length > 0 ? (
+        {/* Event cards */}
+        {items.length > 0 && (
+          <section id="event-cards" className="py-16 md:py-24 relative z-10">
             <StageCarousel items={items} Icon={CalendarDays} />
-          ) : (
-            <div className="flex justify-center px-6">
-              <div className="glass-surface glow-wine rounded-full px-8 py-3 border border-primary/30 text-center">
-                <span className="text-[13.5px] md:text-[15.5px] tracking-[2px] font-display text-primary/90">
-                  No upcoming events right now. Stay tuned for updates.
-                </span>
-              </div>
-            </div>
-          )}
-        </section>
+          </section>
+        )}
 
         <Divider />
 
