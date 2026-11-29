@@ -62,11 +62,9 @@ export async function getEvents() {
 }
 
 export async function getOtherEvents() {
-  const query = `*[_type == "otherEvent"] | order(coalesce(date, _createdAt) desc) {
+  const query = `*[_type == "otherEvent"] | order(_createdAt desc) {
     _id,
     title,
-    date,
-    location,
     text,
     images[] {
       ...,
