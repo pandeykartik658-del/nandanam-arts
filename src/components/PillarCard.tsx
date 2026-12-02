@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 interface PillarCardProps {
   title: string;
@@ -14,7 +14,7 @@ interface PillarCardProps {
 
 const PillarCard = ({ title, desc, icon, delay, sanskrit, translit, backContent }: PillarCardProps) => {
   return (
-    <motion.div
+    <m.div
       className="relative h-[180px] sm:h-[240px] w-full rounded-xl group"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -28,9 +28,9 @@ const PillarCard = ({ title, desc, icon, delay, sanskrit, translit, backContent 
           <span className="text-2xl sm:text-4xl mb-2 sm:mb-5 text-primary/80">
             {icon}
           </span>
-          <h4 className="font-display text-[clamp(17px,3vw,26px)] tracking-[2px] sm:tracking-[4px] uppercase text-primary mb-2 sm:mb-3">
+          <h3 className="font-display text-[clamp(17px,3vw,26px)] tracking-[2px] sm:tracking-[4px] uppercase text-primary mb-2 sm:mb-3">
             {title}
-          </h4>
+          </h3>
           <p className="font-body text-[clamp(15px,2.2vw,22px)] text-white/90 leading-snug sm:leading-relaxed font-light">
             {desc}
           </p>
@@ -39,7 +39,7 @@ const PillarCard = ({ title, desc, icon, delay, sanskrit, translit, backContent 
 
 
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 

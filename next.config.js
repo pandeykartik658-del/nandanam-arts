@@ -20,7 +20,10 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   experimental: {
-    optimizePackageImports: ['framer-motion', 'lucide-react', '@radix-ui/react-tooltip', '@radix-ui/react-toast', '@radix-ui/react-dialog'],
+    optimizePackageImports: ['framer-motion', 'lucide-react'],
+    // Inline the (small) Tailwind stylesheet into the HTML so it is not a
+    // render-blocking request on first load.
+    inlineCss: true,
   },
 };
 

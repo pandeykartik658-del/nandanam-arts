@@ -1,6 +1,3 @@
-"use client";
-
-import { Instagram, Youtube, Facebook, MessageCircle } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -10,19 +7,20 @@ const Footer = () => {
       <div className="max-w-[1200px] mx-auto px-6 flex flex-col items-center text-center">
         <div className="mb-2 flex flex-col items-center">
           <div
+            aria-hidden="true"
             className="w-10 h-10 bg-gradient-wine-shift mb-1"
             style={{
-              WebkitMaskImage: `url(/logo.png)`,
+              WebkitMaskImage: `url(/assets/logo-mask.webp)`,
               WebkitMaskSize: "contain",
               WebkitMaskRepeat: "no-repeat",
               WebkitMaskPosition: "center",
-              maskImage: `url(/logo.png)`,
+              maskImage: `url(/assets/logo-mask.webp)`,
               maskSize: "contain",
               maskRepeat: "no-repeat",
               maskPosition: "center",
             }}
           />
-          <span className="font-display text-[14px] tracking-[6px] uppercase text-primary/90 block mb-1 drop-shadow-[0_0_8px_hsl(var(--primary)/0.3)]">
+          <span className="font-display text-[14px] tracking-[6px] uppercase text-primary-light block mb-1 drop-shadow-[0_0_8px_hsl(var(--primary)/0.3)]">
             Nandanam Center for Arts
           </span>
         </div>

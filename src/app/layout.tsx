@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cinzel, Sora, Poppins } from "next/font/google";
+import { Cinzel, Sora } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import { Analytics } from "@vercel/analytics/react";
@@ -11,12 +11,6 @@ const sora = Sora({
   weight: ["300", "400", "600"],
   variable: "--font-sora", 
   display: "swap" 
-});
-const poppins = Poppins({ 
-  subsets: ["latin"], 
-  weight: ["400", "600"],
-  variable: "--font-poppins",
-  display: "swap"
 });
 
 export const metadata: Metadata = {
@@ -36,8 +30,6 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark overflow-x-hidden" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -56,7 +48,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${sora.variable} ${cinzel.variable} ${poppins.variable} font-body antialiased overflow-x-hidden`}
+        className={`${sora.variable} ${cinzel.variable} font-body antialiased overflow-x-hidden`}
       >
         <Providers>{children}</Providers>
         <Analytics />

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { ReactNode } from "react";
 
 interface PageTransitionProps {
@@ -42,7 +42,7 @@ const PageTransition = ({ children, pageKey, direction }: PageTransitionProps) =
   return (
     <div style={{ perspective: "1200px", overflow: "hidden" }} className="min-h-screen">
       <AnimatePresence mode="wait" custom={direction}>
-        <motion.div
+        <m.div
           key={pageKey}
           custom={direction}
           variants={rotationalVariants}
@@ -52,7 +52,7 @@ const PageTransition = ({ children, pageKey, direction }: PageTransitionProps) =
           className="min-h-screen"
         >
           {children}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
+import { m, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { CalendarDays } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 
@@ -20,7 +19,7 @@ import Footer from "@/components/Footer";
 const FloatingElements = dynamic(() => import("@/components/FloatingElements"), { ssr: false });
 const StageCarousel = dynamic(() => import("@/components/StageCarousel"), { ssr: false });
 
-const logo = "/assets/logo.png";
+const logo = "/assets/logo-mask.webp";
 
 const BLANK_CARD: StageItem = { title: "", description: "", image: [] };
 
@@ -37,7 +36,7 @@ const logoMask = {
 
 const Glyph = ({ reverse = false }: { reverse?: boolean }) => (
   <div className="relative flex items-center justify-center">
-    <motion.div
+    <m.div
       className="absolute bg-primary/50 rounded-full blur-2xl z-0"
       style={{ width: "160%", height: "160%" }}
       animate={{ rotate: reverse ? -360 : 360, scale: [1, 1.4, 1] }}
@@ -97,20 +96,20 @@ export default function EventsClient({ items }: { items: StageItem[] }) {
         <Petals count={6} slow />
 
         {/* Cursor Light */}
-        <motion.div
+        <m.div
           className="fixed pointer-events-none z-[30] rounded-full mix-blend-screen opacity-80"
           style={{ x: springX, y: springY, width: 360, height: 360, background: "radial-gradient(circle, hsl(320 55% 55% / 0.3) 0%, transparent 70%)", willChange: "transform, opacity" }}
         />
 
+        <main id="main-content">
         {/* Hero */}
-        <motion.section
+        <m.section
           ref={heroRef}
           style={{ y: heroY, opacity: heroOpacity }}
           className="min-h-[60vh] overflow-hidden flex flex-col items-center justify-center text-center relative z-10 px-4 pt-12"
         >
           <div className="relative mb-12 flex items-center justify-center gap-6 md:gap-10">
             <Glyph />
-            <Image src={logo} alt="" width={128} height={128} priority className="hidden" aria-hidden="true" />
             <div className="w-28 h-28 md:w-32 md:h-32 bg-gradient-wine-shift" style={logoMask} />
             <Glyph reverse />
           </div>
@@ -121,7 +120,7 @@ export default function EventsClient({ items }: { items: StageItem[] }) {
 
           <h1 className="font-display whitespace-nowrap text-[15vw] sm:text-6xl lg:text-[5rem] tracking-[5px] mb-2 flex gap-2">
             {"EVENTS".split("").map((char, i) => (
-              <motion.span
+              <m.span
                 key={i}
                 className="text-gradient-wine inline-block"
                 initial={{ y: 120, rotateX: -90 }}
@@ -129,7 +128,7 @@ export default function EventsClient({ items }: { items: StageItem[] }) {
                 transition={{ duration: 0.8, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
               >
                 {char}
-              </motion.span>
+              </m.span>
             ))}
           </h1>
 
@@ -140,10 +139,11 @@ export default function EventsClient({ items }: { items: StageItem[] }) {
           <p className="font-body text-base md:text-lg text-white/90 max-w-[560px] leading-[2] mb-8">
             NAF actively conducts artistic and cultural events at the community level, providing a platform for the students of NCA and other amateur artists.
           </p>
-        </motion.section>
+        </m.section>
 
         {/* Event cards (a single blank card until entries are added in Sanity) */}
         <section id="event-cards" className="py-16 md:py-24 relative z-10">
+          <h2 className="sr-only">Other Events</h2>
           <StageCarousel items={items.length > 0 ? items : [BLANK_CARD]} Icon={CalendarDays} />
         </section>
 
@@ -160,6 +160,8 @@ export default function EventsClient({ items }: { items: StageItem[] }) {
             </Link>
           </div>
         </section>
+
+        </main>
 
         <SocialSidebar />
         <Footer />

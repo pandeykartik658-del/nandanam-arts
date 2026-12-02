@@ -1,4 +1,4 @@
-import { urlFor } from "@/sanity/client";
+import { urlFor } from "@/sanity/image";
 
 /**
  * Universal image optimizer.

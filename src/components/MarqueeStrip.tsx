@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const MarqueeStrip = () => {
   const terms = ["Adavu", "Tala", "Raga", "Bhava", "Mudra", "Laya", "Shruti", "Nritta"];
@@ -19,14 +19,14 @@ const MarqueeStrip = () => {
       <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-background to-transparent z-10" />
       <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-background to-transparent z-10" />
 
-      <motion.div
+      <m.div
         className="flex whitespace-nowrap"
         style={{ willChange: "transform" }}
         animate={{ x: [0, -2000] }}
         transition={{ duration: 120, repeat: Infinity, ease: "linear" }}
       >
         {strip}
-      </motion.div>
+      </m.div>
     </div>
   );
 };

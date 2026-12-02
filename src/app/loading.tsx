@@ -1,11 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 export default function Loading() {
   return (
     <div className="fixed inset-0 z-[99999] bg-background flex flex-col items-center justify-center">
-      <motion.div 
+      <m.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0 }}
@@ -15,11 +15,11 @@ export default function Loading() {
         <div
           className="w-20 h-20 md:w-28 md:h-28 bg-gradient-wine-shift mb-8 opacity-80"
           style={{
-            WebkitMaskImage: `url(/assets/logo.png)`,
+            WebkitMaskImage: `url(/assets/logo-mask.webp)`,
             WebkitMaskSize: "contain",
             WebkitMaskRepeat: "no-repeat",
             WebkitMaskPosition: "center",
-            maskImage: `url(/assets/logo.png)`,
+            maskImage: `url(/assets/logo-mask.webp)`,
             maskSize: "contain",
             maskRepeat: "no-repeat",
             maskPosition: "center",
@@ -30,7 +30,7 @@ export default function Loading() {
            <div className="w-1.5 h-1.5 rounded-full bg-primary/80 animate-bounce" style={{ animationDelay: "150ms" }} />
            <div className="w-1.5 h-1.5 rounded-full bg-primary/80 animate-bounce" style={{ animationDelay: "300ms" }} />
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

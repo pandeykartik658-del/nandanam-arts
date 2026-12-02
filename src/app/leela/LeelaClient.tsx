@@ -1,9 +1,8 @@
 "use client";
 
 import { useRef, useEffect, useState } from "react";
-import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
+import { m, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { Sparkles, Activity, Users, BookOpen, ChevronDown, Music, Mic, GraduationCap } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 
@@ -19,7 +18,7 @@ const DynamicStageCarousel = dynamic(() => import("@/components/StageCarousel"),
 import SocialSidebar from "@/components/SocialSidebar";
 import Footer from "@/components/Footer";
 
-const logo = "/assets/logo.png";
+const logo = "/assets/logo-mask.webp";
 const dancer1 = "/assets/dancer1.jpg";
 const dancer4 = "/assets/dancer4.jpg";
 const dancer5 = "/assets/dancer5.jpg";
@@ -202,17 +201,18 @@ export default function LeelaClient({ sanityEditions, sanityChambers, sanityWork
         <Petals count={6} slow />
         
         {/* Cursor Light */}
-        <motion.div 
+        <m.div 
           className="fixed pointer-events-none z-[30] rounded-full mix-blend-screen opacity-80"
           style={{ x: springX, y: springY, width: 360, height: 360, background: "radial-gradient(circle, hsl(320 55% 55% / 0.3) 0%, transparent 70%)", willChange: "transform, opacity" }}
         />
 
+        <main id="main-content">
         {/* Hero Section */}
-        <motion.section id="hero" ref={heroRef} style={{ y: heroY, opacity: heroOpacity }} className="min-h-[70vh] overflow-hidden flex flex-col items-center justify-center text-center relative z-10 px-4 pt-12">
+        <m.section id="hero" ref={heroRef} style={{ y: heroY, opacity: heroOpacity }} className="min-h-[70vh] overflow-hidden flex flex-col items-center justify-center text-center relative z-10 px-4 pt-12">
           <div className="relative mb-12 flex items-center justify-center gap-6 md:gap-10">
             {/* Left Glyph */}
             <div className="relative flex items-center justify-center">
-              <motion.div 
+              <m.div 
                 className="absolute bg-primary/50 rounded-full blur-2xl z-0"
                 style={{ width: "160%", height: "160%" }}
                 animate={{ rotate: 360, scale: [1, 1.4, 1] }}
@@ -221,8 +221,6 @@ export default function LeelaClient({ sanityEditions, sanityChambers, sanityWork
               <span className="text-3xl md:text-4xl text-primary relative z-10 block drop-shadow-[0_0_15px_hsl(320,55%,55%,0.8)]">◈</span>
             </div>
 
-            {/* Masked Logo */}
-            <Image src={logo} alt="" width={128} height={128} priority className="hidden" aria-hidden="true" />
             <div
               className="w-28 h-28 md:w-32 md:h-32 bg-gradient-wine-shift"
               style={{
@@ -239,7 +237,7 @@ export default function LeelaClient({ sanityEditions, sanityChambers, sanityWork
 
             {/* Right Glyph */}
             <div className="relative flex items-center justify-center">
-              <motion.div 
+              <m.div 
                 className="absolute bg-primary/50 rounded-full blur-2xl z-0"
                 style={{ width: "160%", height: "160%" }}
                 animate={{ rotate: -360, scale: [1, 1.4, 1] }}
@@ -255,7 +253,7 @@ export default function LeelaClient({ sanityEditions, sanityChambers, sanityWork
 
           <h1 className="font-display whitespace-nowrap text-[15vw] sm:text-6xl lg:text-[5rem] tracking-[5px] mb-2 flex gap-2">
             {"LEELA".split("").map((char, i) => (
-              <motion.span 
+              <m.span 
                 key={i} 
                 className="text-gradient-wine inline-block"
                 initial={{ y: 120, rotateX: -90 }}
@@ -263,7 +261,7 @@ export default function LeelaClient({ sanityEditions, sanityChambers, sanityWork
                 transition={{ duration: 0.8, delay: i * 0.04, ease: [0.22, 1, 0.36, 1] }}
               >
                 {char}
-              </motion.span>
+              </m.span>
             ))}
           </h1>
 
@@ -279,7 +277,7 @@ export default function LeelaClient({ sanityEditions, sanityChambers, sanityWork
           
           {/* Scroll Indicator */}
 
-        </motion.section>
+        </m.section>
 
       {isDeferred && (
         <>
@@ -290,7 +288,7 @@ export default function LeelaClient({ sanityEditions, sanityChambers, sanityWork
         <section id="performance" className="py-16 md:py-24 relative z-10">
           <div className="max-w-7xl mx-auto px-6 mb-10 md:mb-16 text-center flex flex-col items-center">
             <div className="relative inline-block mb-4 w-full">
-              <span className="absolute inset-0 flex items-center justify-center font-display text-[10rem] sm:text-[15rem] md:text-[20rem] text-white/5 pointer-events-none -translate-y-12 select-none">I</span>
+              <span aria-hidden="true" data-numeral="I" className="absolute inset-0 flex items-center justify-center font-display text-[10rem] sm:text-[15rem] md:text-[20rem] text-white/5 pointer-events-none -translate-y-12 select-none before:content-[attr(data-numeral)]" />
               
               <div className="relative z-10 flex flex-col items-center">
                 <h2 className="font-display text-4xl md:text-5xl tracking-[4px] text-gradient-wine">The Performance Series</h2>
@@ -306,7 +304,7 @@ export default function LeelaClient({ sanityEditions, sanityChambers, sanityWork
         {/* Dynamic CMS Announcement Pill */}
         <div className="flex items-center justify-center py-4 relative z-10">
           <div className="glass-surface glow-wine rounded-full px-8 py-3 border border-primary/30 backdrop-blur-md shadow-[0_0_20px_hsl(var(--primary)/0.15)] text-center max-w-[90%] mx-auto">
-            <span className="text-[13.5px] md:text-[15.5px] tracking-[1px] md:tracking-[2px] font-display text-primary/90 font-medium drop-shadow-[0_0_8px_hsl(var(--primary)/0.5)]">
+            <span className="text-[13.5px] md:text-[15.5px] tracking-[1px] md:tracking-[2px] font-display text-primary-light font-medium drop-shadow-[0_0_8px_hsl(var(--primary)/0.5)]">
               {sanityAnnouncement?.announcementText || "NEXT LEELA ARTS FESTIVAL IS ON 20TH SEPTEMBER. STAY TUNED FOR MORE UPDATES."}
             </span>
           </div>
@@ -323,7 +321,7 @@ export default function LeelaClient({ sanityEditions, sanityChambers, sanityWork
         <section id="chamber" className="py-8 md:py-12 relative z-10 bg-black/10">
           <div className="max-w-7xl mx-auto px-6 mb-10 md:mb-16 text-center flex flex-col items-center relative z-10">
             <div className="relative inline-block mb-4 w-full">
-              <span className="absolute inset-0 flex items-center justify-center font-display text-[10rem] sm:text-[15rem] md:text-[20rem] text-white/5 pointer-events-none -translate-y-12 select-none">II</span>
+              <span aria-hidden="true" data-numeral="II" className="absolute inset-0 flex items-center justify-center font-display text-[10rem] sm:text-[15rem] md:text-[20rem] text-white/5 pointer-events-none -translate-y-12 select-none before:content-[attr(data-numeral)]" />
               
               <div className="relative z-10 flex flex-col items-center">
                 <h2 className="font-display text-4xl md:text-5xl tracking-[4px] text-gradient-wine">The Chamber Concert</h2>
@@ -349,7 +347,7 @@ export default function LeelaClient({ sanityEditions, sanityChambers, sanityWork
         <section id="workshop" className="pt-8 pb-0 md:pt-12 md:pb-0 relative z-10">
           <div className="max-w-7xl mx-auto px-6 mb-10 md:mb-16 text-center flex flex-col items-center relative z-10">
             <div className="relative inline-block mb-4 w-full">
-              <span className="absolute inset-0 flex items-center justify-center font-display text-[10rem] sm:text-[15rem] md:text-[20rem] text-white/5 pointer-events-none -translate-y-12 select-none">III</span>
+              <span aria-hidden="true" data-numeral="III" className="absolute inset-0 flex items-center justify-center font-display text-[10rem] sm:text-[15rem] md:text-[20rem] text-white/5 pointer-events-none -translate-y-12 select-none before:content-[attr(data-numeral)]" />
               
               <div className="relative z-10 flex flex-col items-center">
                 <h2 className="font-display text-4xl md:text-5xl tracking-[4px] text-gradient-wine">The Workshop Series</h2>
@@ -375,8 +373,14 @@ export default function LeelaClient({ sanityEditions, sanityChambers, sanityWork
           </div>
         </section>
 
-        <SocialSidebar />
-        <Footer />
+        </>
+      )}
+      </main>
+
+      {isDeferred && (
+        <>
+          <SocialSidebar />
+          <Footer />
         </>
       )}
       </div>

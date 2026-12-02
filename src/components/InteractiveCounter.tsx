@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 interface CounterProps {
@@ -29,7 +29,7 @@ const Counter = ({ end, suffix = "", label }: CounterProps) => {
   }, [isInView, end]);
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -40,7 +40,7 @@ const Counter = ({ end, suffix = "", label }: CounterProps) => {
         {count}{suffix}
       </div>
       <div className="text-sm text-muted-foreground mt-2 uppercase tracking-wider">{label}</div>
-    </motion.div>
+    </m.div>
   );
 };
 

@@ -1,24 +1,11 @@
 "use client";
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { useState } from "react";
 import { LazyMotion, domAnimation } from "framer-motion";
 
+// Only the animation features the site uses are loaded here. Components use
+// the lightweight `m` component; the few that need drag or layout animations
+// (StageCarousel, RotatingShowcase) import the full `motion` themselves, so
+// that code ships only with the pages that use them.
 export function Providers({ children }: { children: React.ReactNode }) {
-  const [queryClient] = useState(() => new QueryClient());
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <LazyMotion features={domAnimation}>
-          {children}
-        </LazyMotion>
-        <Toaster />
-        <Sonner />
-      </TooltipProvider>
-    </QueryClientProvider>
-  );
+  return <LazyMotion features={domAnimation}>{children}</LazyMotion>;
 }

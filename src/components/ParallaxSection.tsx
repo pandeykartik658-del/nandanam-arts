@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { ReactNode, useRef } from "react";
 
 interface ParallaxSectionProps {
@@ -20,9 +20,9 @@ const ParallaxSection = ({ children, speed = 0.3, className = "" }: ParallaxSect
   const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
 
   return (
-    <motion.div ref={ref} style={{ y, opacity }} className={className}>
+    <m.div ref={ref} style={{ y, opacity }} className={className}>
       {children}
-    </motion.div>
+    </m.div>
   );
 };
 

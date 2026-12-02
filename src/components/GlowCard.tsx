@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
+import { m, useMotionTemplate, useMotionValue } from "framer-motion";
 import { MouseEvent } from "react";
 
 interface GlowCardProps {
@@ -24,7 +24,7 @@ const GlowCard = ({ title, description, keys, index }: GlowCardProps) => {
   const border = useMotionTemplate`radial-gradient(400px circle at ${mouseX}px ${mouseY}px, hsl(39 68% 65% / 0.3), transparent 40%)`;
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
@@ -34,7 +34,7 @@ const GlowCard = ({ title, description, keys, index }: GlowCardProps) => {
       className="group relative rounded-xl p-[1px] overflow-hidden cursor-default"
     >
       {/* Glow border */}
-      <motion.div
+      <m.div
         className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{ background: border }}
       />
@@ -42,38 +42,38 @@ const GlowCard = ({ title, description, keys, index }: GlowCardProps) => {
       {/* Card content */}
       <div className="relative rounded-xl bg-card p-8 h-full border border-border/50 overflow-hidden">
         {/* Inner glow */}
-        <motion.div
+        <m.div
           className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           style={{ background }}
         />
 
         <div className="relative z-10">
-          <motion.div
+          <m.div
             className="w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mb-5"
             whileHover={{ rotate: 90, scale: 1.1 }}
             transition={{ type: "spring", stiffness: 300 }}
           >
             <div className="w-2 h-2 rounded-full bg-primary" />
-          </motion.div>
+          </m.div>
 
           <h3 className="text-lg font-semibold text-foreground mb-2">{title}</h3>
           <p className="text-sm text-muted-foreground leading-relaxed mb-5">{description}</p>
 
           <div className="flex gap-1.5">
             {keys.map((key) => (
-              <motion.span
+              <m.span
                 key={key}
                 whileHover={{ scale: 1.15, y: -2 }}
                 whileTap={{ scale: 0.9 }}
                 className="font-mono text-xs text-muted-foreground bg-secondary px-2 py-0.5 rounded border border-border cursor-pointer select-none"
               >
                 {key}
-              </motion.span>
+              </m.span>
             ))}
           </div>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 

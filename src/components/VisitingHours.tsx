@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 type Schedule = { start: number; end: number; text: string; closed?: boolean };
 
@@ -34,7 +34,7 @@ const VisitingHours = () => {
   const isOpen = !todaySchedule.closed && currentHourFloat >= todaySchedule.start && currentHourFloat < todaySchedule.end;
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -55,7 +55,7 @@ const VisitingHours = () => {
         <div className="flex items-center gap-2 bg-black/40 px-4 py-1.5 rounded-full border border-white/5">
           {isOpen ? (
             <>
-              <motion.div
+              <m.div
                 className="w-2 h-2 rounded-full"
                 style={{ backgroundColor: "hsl(140, 60%, 55%)" }}
                 animate={{ scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
@@ -101,7 +101,7 @@ const VisitingHours = () => {
           );
         })}
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 

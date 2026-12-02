@@ -97,7 +97,7 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
     if (!isLong) return <p className="font-luxury text-[16px] md:text-[17px] text-white/90 leading-[1.6] italic">{text}</p>;
 
     return (
-      <div aria-expanded={expanded} className="flex flex-col">
+      <div className="flex flex-col">
         <motion.div layout className="overflow-hidden">
           <p className="font-luxury text-[16px] md:text-[17px] text-white/90 leading-[1.6] italic">
             {expanded ? text : words.slice(0, WORD_LIMIT).join(" ") + "…"}
@@ -110,6 +110,7 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
             e.stopPropagation();
             setExpanded(!expanded);
           }}
+          aria-expanded={expanded}
           className="mt-3 self-start text-[10px] uppercase tracking-widest text-primary hover:text-primary-foreground hover:bg-primary transition-colors bg-primary/10 border border-primary/30 px-4 py-1.5 rounded-full"
         >
           {expanded ? "Show less ▴" : "Read more ▾"}
@@ -175,7 +176,7 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
           className="absolute left-0 md:left-4 z-50 p-3 rounded-full border border-primary/30 text-primary bg-background/50 backdrop-blur hover:bg-primary/20 transition-colors focus-visible:ring-2 ring-primary"
           aria-label="Previous slide"
         >
-          <ChevronLeft size={28} />
+          <ChevronLeft size={28} aria-hidden="true" />
         </button>
 
         <AnimatePresence initial={false} mode="popLayout">
@@ -316,7 +317,7 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
                         fill
                         sizes={CARD_SIZES}
                         loading="eager"
-                        className="opacity-0 pointer-events-none -z-10"
+                        className="object-cover opacity-0 pointer-events-none -z-10"
                       />
                     )}
                   </div>
@@ -372,9 +373,10 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
                     <button 
                       type="button"
                       onClick={(e) => { e.preventDefault(); e.stopPropagation(); setFlippedIndex(null); }}
+                      aria-label="Close gallery"
                       className="w-7 h-7 rounded-full flex items-center justify-center border border-white/10 bg-white/5 text-white/50 hover:text-primary hover:border-primary/40 transition-all duration-300"
                     >
-                      <X size={12} />
+                      <X size={12} aria-hidden="true" />
                     </button>
                   </div>
 
@@ -417,9 +419,19 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
                               zIndex: 20,
                               transition: { duration: 0.3 }
                             }}
+                            role="button"
+                            tabIndex={isFlipped ? 0 : -1}
+                            aria-label={`Enlarge photo ${i + 1} of ${item.title}`}
                             onClick={(e) => {
                               e.stopPropagation();
                               setLightboxImg(optimizeImage(img, 2000));
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                setLightboxImg(optimizeImage(img, 2000));
+                              }
                             }}
                           >
                             {/* Image */}
@@ -450,7 +462,7 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
                             {/* Bottom gradient with number */}
                             <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-400 flex items-end justify-between px-2.5 pb-2">
                               <span className="font-mono text-[10px] text-white/90 tracking-wider">{String(i+1).padStart(2, '0')}</span>
-                              <ZoomIn size={12} className="text-white/70" />
+                              <ZoomIn size={12} className="text-white/70" aria-hidden="true" />
                             </div>
 
                             {/* Top-right glow dot */}
@@ -493,7 +505,7 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
           className="absolute right-0 md:right-4 z-50 p-3 rounded-full border border-primary/30 text-primary bg-background/50 backdrop-blur hover:bg-primary/20 transition-colors focus-visible:ring-2 ring-primary"
           aria-label="Next slide"
         >
-          <ChevronRight size={28} />
+          <ChevronRight size={28} aria-hidden="true" />
         </button>
       </div>
 
@@ -539,6 +551,7 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
             {/* Close button */}
             <button 
               type="button"
+              aria-label="Close image"
               className="absolute top-6 right-6 z-10 w-10 h-10 rounded-full flex items-center justify-center border border-white/20 bg-white/5 text-white/70 hover:text-white hover:border-white/40 transition-all"
               onClick={(e) => {
                 e.preventDefault();
@@ -546,7 +559,7 @@ export default function StageCarousel({ items, intervalMs = 9000, ctaLabel, Icon
                 setLightboxImg(null);
               }}
             >
-              <X size={20} />
+              <X size={20} aria-hidden="true" />
             </button>
 
             {/* Image */}

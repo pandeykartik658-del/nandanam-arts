@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { MapPin, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { optimizeImage, getBlurDataURL, loaderFor } from "@/utils/image";
@@ -49,7 +49,7 @@ export default function EventsCarousel({ events }: EventsCarouselProps) {
     <div className="relative flex flex-col items-center w-full">
       <div className="relative w-full min-h-[auto] md:min-h-[600px] flex flex-col items-center">
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={event.id}
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -63,7 +63,7 @@ export default function EventsCarousel({ events }: EventsCarouselProps) {
             <Image 
               src={optimizeImage(event.image, 800)} 
               loader={loaderFor(optimizeImage(event.image, 800))}
-              alt="Event Poster" 
+              alt={event.title ? `${event.title} poster` : "Event poster"} 
               fill
               sizes="(max-width: 768px) 100vw, 450px"
               placeholder="blur"
@@ -115,7 +115,7 @@ export default function EventsCarousel({ events }: EventsCarouselProps) {
               </div>
             </div>
           </div>
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 

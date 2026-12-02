@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 
 const SplashScreen = () => {
   const [isGone, setIsGone] = useState(false);
@@ -28,7 +28,7 @@ const SplashScreen = () => {
   if (isGone) return null;
 
   return (
-    <motion.div
+    <m.div
       style={{
         opacity,
         scale,
@@ -58,26 +58,26 @@ const SplashScreen = () => {
       ))}
 
       <div className="text-center relative z-10">
-        <motion.h1
+        <m.h1
           className="font-display text-4xl md:text-7xl tracking-[6px] uppercase glow-text text-gradient-ivory"
           animate={{ opacity: [0.8, 1, 0.8] }}
           transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
         >
           Nandanam Center for Arts
-        </motion.h1>
+        </m.h1>
 
         <div
           className="w-24 h-[1px] mx-auto mt-10"
           style={{ background: "linear-gradient(90deg, transparent, hsl(320 55% 55%), transparent)" }}
         />
 
-        <motion.p
+        <m.p
           className="font-display text-xs tracking-[5px] text-muted-foreground uppercase mt-10"
           animate={{ opacity: [0.3, 0.7, 0.3] }}
           transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
         >
           Scroll to discover ↓
-        </motion.p>
+        </m.p>
 
         {/* Floating wine particles — CSS only, no JS animation per frame */}
         {[...Array(5)].map((_, i) => (
@@ -93,7 +93,7 @@ const SplashScreen = () => {
           />
         ))}
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 

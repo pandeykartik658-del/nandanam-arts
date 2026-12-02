@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play, Pause } from "lucide-react";
 import Image from "next/image";
 
@@ -125,7 +125,7 @@ export default function AboutImagesSlider() {
         onMouseLeave={() => setIsPlaying(true)}
       >
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
-          <motion.div
+          <m.div
             key={page}
             custom={direction}
             variants={slideVariants}
@@ -142,12 +142,12 @@ export default function AboutImagesSlider() {
             />
             {/* Dark Vignette Overlay for rich contrast */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent pointer-events-none" />
-          </motion.div>
+          </m.div>
         </AnimatePresence>
 
         {/* Floating Side Arrows - Premium Glassmorphism */}
         <div className="absolute inset-x-4 top-1/2 -translate-y-1/2 flex items-center justify-between pointer-events-none z-10">
-          <motion.button
+          <m.button
             onClick={() => paginate(-1)}
             whileHover={{ scale: 1.1, x: -2 }}
             whileTap={{ scale: 0.95 }}
@@ -155,9 +155,9 @@ export default function AboutImagesSlider() {
             aria-label="Previous Slide"
           >
             <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
-          </motion.button>
+          </m.button>
 
-          <motion.button
+          <m.button
             onClick={() => paginate(1)}
             whileHover={{ scale: 1.1, x: 2 }}
             whileTap={{ scale: 0.95 }}
@@ -165,12 +165,12 @@ export default function AboutImagesSlider() {
             aria-label="Next Slide"
           >
             <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
-          </motion.button>
+          </m.button>
         </div>
 
         {/* Floating Caption Box - Premium Design */}
         <div className="absolute bottom-6 left-6 right-6 sm:left-8 sm:right-8 z-10 pointer-events-none">
-          <motion.div 
+          <m.div 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             key={activeIndex}
@@ -187,7 +187,7 @@ export default function AboutImagesSlider() {
             <p className="font-body text-muted-foreground text-xs sm:text-sm leading-relaxed">
               {SLIDE_IMAGES[activeIndex].subtitle}
             </p>
-          </motion.div>
+          </m.div>
         </div>
 
         {/* Play/Pause Button */}

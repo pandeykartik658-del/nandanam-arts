@@ -41,11 +41,11 @@ const Navbar = ({ activePage, onNavigate }: NavbarProps) => {
             <div
               className="w-8 h-8 bg-gradient-wine-shift"
               style={{
-                WebkitMaskImage: `url(/logo.png)`,
+                WebkitMaskImage: `url(/assets/logo-mask.webp)`,
                 WebkitMaskSize: "contain",
                 WebkitMaskRepeat: "no-repeat",
                 WebkitMaskPosition: "center",
-                maskImage: `url(/logo.png)`,
+                maskImage: `url(/assets/logo-mask.webp)`,
                 maskSize: "contain",
                 maskRepeat: "no-repeat",
                 maskPosition: "center",
@@ -85,7 +85,7 @@ const Navbar = ({ activePage, onNavigate }: NavbarProps) => {
 
         {/* Mobile Menu Button */}
         <div className="md:hidden flex items-center">
-          <button onClick={() => setIsOpen(!isOpen)} className="text-primary p-2">
+          <button type="button" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen} className="text-primary p-2">
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>

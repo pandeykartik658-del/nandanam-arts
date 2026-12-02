@@ -1,8 +1,7 @@
 import { createClient } from "next-sanity";
-import createImageUrlBuilder from "@sanity/image-url";
+import { projectId, dataset, urlFor } from "./image";
 
-export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "e558x893";
-export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
+export { projectId, dataset, urlFor };
 export const apiVersion = "2024-04-27";
 
 export const client = createClient({
@@ -11,17 +10,6 @@ export const client = createClient({
   apiVersion,
   useCdn: false, // Set to false if statically generating pages, using ISR or tag-based revalidation
 });
-
-const builder = createImageUrlBuilder(client);
-
-export function urlFor(source: any, width?: number) {
-  if (!source) return "";
-  let imgBuilder = builder.image(source).auto("format").quality(85).fit("max");
-  if (width) {
-    imgBuilder = imgBuilder.width(width);
-  }
-  return imgBuilder.url();
-}
 
 export async function getEditions() {
   const query = `*[_type == "edition"] | order(id asc) {

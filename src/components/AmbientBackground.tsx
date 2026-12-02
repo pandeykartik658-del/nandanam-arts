@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 
 const AmbientBackground = () => {
   const { scrollY } = useScroll();
@@ -26,27 +26,27 @@ const AmbientBackground = () => {
       />
 
       {/* Warm gold atmospheric glow - moves with scroll */}
-      <motion.div
+      <m.div
         style={{ y: y1 }}
         className="absolute top-[-300px] left-1/2 -translate-x-1/2 w-[900px] h-[900px] rounded-full"
       >
         <div className="w-full h-full rounded-full bg-[radial-gradient(circle,hsl(39_60%_45%_/_0.12)_0%,hsl(39_50%_35%_/_0.04)_40%,transparent_70%)]" />
-      </motion.div>
+      </m.div>
 
       {/* Secondary warm glow - right side */}
-      <motion.div
+      <m.div
         style={{ y: y2, rotate }}
         className="absolute top-[25%] right-[-200px] w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,hsl(39_55%_40%_/_0.07)_0%,hsl(35_40%_25%_/_0.03)_40%,transparent_70%)]"
       />
 
       {/* Deep forest glow - left */}
-      <motion.div
+      <m.div
         style={{ y: y3 }}
         className="absolute top-[55%] left-[-150px] w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,hsl(100_15%_20%_/_0.12)_0%,hsl(100_10%_12%_/_0.04)_40%,transparent_70%)]"
       />
 
       {/* Bottom warm accent */}
-      <motion.div
+      <m.div
         style={{ y: useTransform(scrollY, [0, 3000], [0, -200]) }}
         className="absolute bottom-[-200px] left-[40%] w-[700px] h-[400px] rounded-full bg-[radial-gradient(ellipse,hsl(39_50%_30%_/_0.06)_0%,transparent_70%)]"
       />
@@ -64,7 +64,7 @@ const AmbientBackground = () => {
       />
 
       {/* Diagonal scratch lines for texture */}
-      <motion.div
+      <m.div
         className="absolute inset-0 opacity-[0.008]"
         style={{
           backgroundImage: `repeating-linear-gradient(

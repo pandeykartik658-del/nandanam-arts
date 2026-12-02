@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const DisciplineNavigator = ({ activeSection }: { activeSection: "dance" | "music" | null }) => {
   return (
@@ -13,7 +13,7 @@ const DisciplineNavigator = ({ activeSection }: { activeSection: "dance" | "musi
           <span className={`transition-colors duration-500 ${activeSection === "dance" ? "text-primary" : "text-muted-foreground group-hover:text-foreground"}`}>
             Dance
           </span>
-          <motion.div
+          <m.div
             className="absolute bottom-0 left-4 right-4 h-[2px] bg-primary"
             initial={false}
             animate={{ scaleX: activeSection === "dance" ? 1 : 0 }}
@@ -28,7 +28,7 @@ const DisciplineNavigator = ({ activeSection }: { activeSection: "dance" | "musi
           <span className={`transition-colors duration-500 ${activeSection === "music" ? "text-primary" : "text-muted-foreground group-hover:text-foreground"}`}>
             Music
           </span>
-          <motion.div
+          <m.div
             className="absolute bottom-0 left-4 right-4 h-[2px] bg-primary"
             initial={false}
             animate={{ scaleX: activeSection === "music" ? 1 : 0 }}

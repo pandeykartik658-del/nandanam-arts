@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ReactNode } from "react";
 
 interface SectionTransitionProps {
@@ -12,7 +12,7 @@ interface SectionTransitionProps {
 const SectionTransition = ({ children, variant = "fade-rise", className = "" }: SectionTransitionProps) => {
   if (variant === "clip-reveal") {
     return (
-      <motion.div
+      <m.div
         initial={{ opacity: 0, clipPath: "inset(100% 0% 0% 0%)" }}
         whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
         viewport={{ once: true, margin: "-10%" }}
@@ -20,13 +20,13 @@ const SectionTransition = ({ children, variant = "fade-rise", className = "" }: 
         className={className}
       >
         {children}
-      </motion.div>
+      </m.div>
     );
   }
 
   if (variant === "scale-blur") {
     return (
-      <motion.div
+      <m.div
         initial={{ opacity: 0, scale: 0.92, filter: "blur(12px)" }}
         whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
         viewport={{ once: true, margin: "-10%" }}
@@ -34,28 +34,28 @@ const SectionTransition = ({ children, variant = "fade-rise", className = "" }: 
         className={className}
       >
         {children}
-      </motion.div>
+      </m.div>
     );
   }
 
   if (variant === "split-curtain") {
     return (
       <div className={className}>
-        <motion.div 
+        <m.div 
           initial={{ opacity: 0, x: -60 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
           {children}
-        </motion.div>
+        </m.div>
       </div>
     );
   }
 
   // Default: fade-rise
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 80 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10%" }}
@@ -63,7 +63,7 @@ const SectionTransition = ({ children, variant = "fade-rise", className = "" }: 
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 };
 

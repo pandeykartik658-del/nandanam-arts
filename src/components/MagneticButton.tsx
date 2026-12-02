@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { m, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
 
@@ -28,7 +28,7 @@ const MagneticButton = ({ children, to, className }: { children: React.ReactNode
   };
 
   const content = (
-    <motion.div
+    <m.div
       ref={ref}
       onMouseMove={handleMouse}
       onMouseLeave={handleLeave}
@@ -38,7 +38,7 @@ const MagneticButton = ({ children, to, className }: { children: React.ReactNode
     >
       <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-500 rounded-full" />
       <div className="relative z-10">{children}</div>
-    </motion.div>
+    </m.div>
   );
 
   if (to) {

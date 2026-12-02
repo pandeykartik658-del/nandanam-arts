@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
 interface TextRevealProps {
@@ -42,7 +42,7 @@ const Word = ({
   const blur = useTransform(progress, range, [4, 0]);
 
   return (
-    <motion.span
+    <m.span
       style={{
         opacity,
         y,
@@ -51,7 +51,7 @@ const Word = ({
       className="inline-block"
     >
       {word}
-    </motion.span>
+    </m.span>
   );
 };
 

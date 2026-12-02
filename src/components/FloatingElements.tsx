@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const FloatingElements = () => {
   const particles = Array.from({ length: 6 }).map((_, i) => ({
@@ -14,7 +14,7 @@ const FloatingElements = () => {
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-[-5]">
       {particles.map((p, i) => (
-        <motion.div
+        <m.div
           key={i}
           className="absolute bottom-[-10%] rounded-full bg-primary/30"
           style={{ width: p.size, height: p.size, left: `${p.x}%`, filter: "blur(1px)" }}

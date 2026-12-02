@@ -1,12 +1,11 @@
 "use client";
 
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { m, AnimatePresence, useScroll, useTransform } from "framer-motion";
 
 import { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import dynamic from "next/dynamic";
 
 
@@ -14,15 +13,16 @@ import dynamic from "next/dynamic";
 const MovingBackground = dynamic(() => import("@/components/MovingBackground"), { ssr: false });
 const FloatingElements = dynamic(() => import("@/components/FloatingElements"), { ssr: false });
 const ScrollProgress = dynamic(() => import("@/components/ScrollProgress"), { ssr: false });
-const SocialSidebar = dynamic(() => import("@/components/SocialSidebar"), { ssr: false });
-const EventsCarousel = dynamic(() => import("@/components/EventsCarousel"), { ssr: false });
-import { CarouselEvent } from "@/components/EventsCarousel";
-const Footer = dynamic(() => import("@/components/Footer"), { ssr: false });
+// Rendered on the server so the events, social links and footer are in the
+// initial HTML for search engines, screen readers and AI agents.
+import SocialSidebar from "@/components/SocialSidebar";
+import EventsCarousel, { CarouselEvent } from "@/components/EventsCarousel";
+import Footer from "@/components/Footer";
 
 const dancer1 = "/assets/dancer1.jpg";
 const dancer4 = "/assets/dancer4.jpg";
 const dancer5 = "/assets/dancer5.jpg";
-const logo = "/assets/logo.png";
+const logo = "/assets/logo-mask.webp";
 
 
 
@@ -52,7 +52,7 @@ const NavTiltCard = ({ item, i, onNavigate }: { item: typeof navCards[0]; i: num
         onNavigate(item.link);
       }}
     >
-      <motion.div
+      <m.div
         className="glass-surface rounded-xl p-6 py-7 h-full text-center cursor-pointer group transition-all duration-500 hover:glow-wine flex items-center justify-center"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -63,7 +63,7 @@ const NavTiltCard = ({ item, i, onNavigate }: { item: typeof navCards[0]; i: num
           {item.label}
           <ArrowRight className="w-3 h-3 md:w-4 md:h-4 group-hover:translate-x-1 transition-transform shrink-0" />
         </span>
-      </motion.div>
+      </m.div>
     </Link>
   );
 };
@@ -75,15 +75,15 @@ const PageTransitionVeil = ({ visible }: { visible: boolean }) => {
     <AnimatePresence>
       {visible && (
         <>
-          <motion.div style={{ willChange: "transform" }} className="fixed inset-y-0 left-0 w-1/2 bg-background z-[2000] pointer-events-none" initial={{ x: "-100%" }} animate={{ x: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
+          <m.div style={{ willChange: "transform" }} className="fixed inset-y-0 left-0 w-1/2 bg-background z-[2000] pointer-events-none" initial={{ x: "-100%" }} animate={{ x: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
             <div className="absolute inset-0 bg-gradient-to-r from-transparent to-primary/5" />
-          </motion.div>
-          <motion.div style={{ willChange: "transform" }} className="fixed inset-y-0 right-0 w-1/2 bg-background z-[2000] pointer-events-none" initial={{ x: "100%" }} animate={{ x: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
+          </m.div>
+          <m.div style={{ willChange: "transform" }} className="fixed inset-y-0 right-0 w-1/2 bg-background z-[2000] pointer-events-none" initial={{ x: "100%" }} animate={{ x: 0 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
             <div className="absolute inset-0 bg-gradient-to-l from-transparent to-primary/5" />
-          </motion.div>
-          <motion.div style={{ willChange: "opacity, transform" }} className="fixed inset-0 z-[2001] flex items-center justify-center pointer-events-none" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1.2 }} transition={{ duration: 0.5, delay: 0.1 }}>
+          </m.div>
+          <m.div style={{ willChange: "opacity, transform" }} className="fixed inset-0 z-[2001] flex items-center justify-center pointer-events-none" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1.2 }} transition={{ duration: 0.5, delay: 0.1 }}>
             <div className="w-16 h-16 bg-gradient-wine-shift" style={{ WebkitMaskImage: `url(${logo})`, WebkitMaskSize: "contain", WebkitMaskRepeat: "no-repeat", WebkitMaskPosition: "center", maskImage: `url(${logo})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center", willChange: "transform" }} />
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>
@@ -133,14 +133,15 @@ export default function HomeClient({ upcomingEvents, aboutData }: HomeClientProp
       <FloatingElements />
       <ScrollProgress />
 
-      <motion.section
+      <main id="main-content">
+      <m.section
         ref={heroRef}
         style={{ y: heroY }}
         className="min-h-[25vh] sm:min-h-[35vh] flex flex-col items-center justify-start sm:justify-center text-center px-6 relative pt-10 sm:pt-0"
       >
         {/* Pulsing rings behind hero content */}
         {[...Array(3)].map((_, i) => (
-          <motion.div
+          <m.div
             key={`hero-ring-${i}`}
             className="absolute rounded-full border border-primary/10 pointer-events-none"
             style={{ width: 250 + i * 180, height: 250 + i * 180 }}
@@ -159,7 +160,7 @@ export default function HomeClient({ upcomingEvents, aboutData }: HomeClientProp
 
         {/* Floating particles */}
         {[...Array(6)].map((_, i) => (
-          <motion.div
+          <m.div
             key={`hero-particle-${i}`}
             className="absolute w-[2px] h-[2px] rounded-full bg-primary/40 pointer-events-none"
             style={{
@@ -182,14 +183,12 @@ export default function HomeClient({ upcomingEvents, aboutData }: HomeClientProp
         ))}
 
         {/* Logo + Badge */}
-        <motion.div
+        <m.div
           className="flex flex-col items-center justify-center gap-4 mb-10 relative z-10"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          {/* Remove the tiny width=1 logo that causes re-renders, use unoptimized and real size to ensure the mask gets the same preloaded raw file */}
-          <Image src={logo} alt="" width={128} height={128} unoptimized priority className="hidden" aria-hidden="true" />
           <div
             className="w-16 h-16 md:w-[72px] md:h-[72px] bg-gradient-wine-shift shrink-0"
             style={{
@@ -209,7 +208,7 @@ export default function HomeClient({ upcomingEvents, aboutData }: HomeClientProp
                 {word.split("").map((letter, i) => {
                   const globalIdx = wIdx * 10 + i;
                   return (
-                    <motion.span
+                    <m.span
                       key={i}
                       className="inline-block text-gradient-wine"
                       initial={{ y: 20, rotateX: -90, opacity: 0 }}
@@ -217,20 +216,19 @@ export default function HomeClient({ upcomingEvents, aboutData }: HomeClientProp
                       transition={{ duration: 0.8, delay: 0.5 + globalIdx * 0.03, ease: [0.22, 1, 0.36, 1] }}
                     >
                       {letter}
-                    </motion.span>
+                    </m.span>
                   );
                 })}
               </span>
             ))}
           </h1>
-        </motion.div>
+        </m.div>
 
 
-      </motion.section>
+      </m.section>
 
       <section id="philosophy" className="max-w-[1100px] mx-auto px-6 pt-0 pb-10">
-        <motion.h2
-          aria-hidden="true"
+        <m.h2
           className="font-display text-4xl md:text-5xl lg:text-6xl tracking-[3px] mb-10"
           style={{
             color: '#FDF2E3',
@@ -241,7 +239,7 @@ export default function HomeClient({ upcomingEvents, aboutData }: HomeClientProp
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
           About Us
-        </motion.h2>
+        </m.h2>
 
         <div
           className="max-w-[800px] mb-6"
@@ -257,7 +255,7 @@ export default function HomeClient({ upcomingEvents, aboutData }: HomeClientProp
 
 
       <section id="heritage" className="max-w-[1100px] mx-auto px-6 py-6 text-center">
-        <motion.div
+        <m.div
           className="w-[1px] h-[30px] mx-auto mb-6"
           style={{ background: "linear-gradient(180deg, transparent, hsl(320 55% 55%), transparent)" }}
           initial={{ scaleY: 0 }}
@@ -268,7 +266,7 @@ export default function HomeClient({ upcomingEvents, aboutData }: HomeClientProp
 
 
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -279,7 +277,7 @@ export default function HomeClient({ upcomingEvents, aboutData }: HomeClientProp
               <NavTiltCard key={item.label} item={item} i={i} onNavigate={handleTransition} />
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </section>
 
 
@@ -290,6 +288,8 @@ export default function HomeClient({ upcomingEvents, aboutData }: HomeClientProp
         </h2>
         <EventsCarousel events={upcomingEvents} />
       </section>
+
+      </main>
 
       <SocialSidebar />
       <Footer />

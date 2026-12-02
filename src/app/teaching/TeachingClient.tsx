@@ -1,9 +1,8 @@
 "use client";
 
-import { motion, AnimatePresence, useInView, useScroll, useMotionValue, useSpring } from "framer-motion";
+import { m, AnimatePresence, useInView, useScroll, useMotionValue, useSpring } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ChevronDown, ArrowLeft } from "lucide-react";
 import MovingBackground from "@/components/MovingBackground";
 import KineticSubtitle from "@/components/KineticSubtitle";
@@ -23,7 +22,7 @@ const dancer1 = "/assets/dancer1.jpg";
 const dancer2 = "/assets/dancer2.jpg";
 const dancer4 = "/assets/dancer4.jpg";
 const dancer5 = "/assets/dancer5.jpg";
-const logo = "/assets/logo.png";
+const logo = "/assets/logo-mask.webp";
 
 const defaultDanceImages = [
   { src: dancer1, caption: "Nritta — pure geometry" },
@@ -88,15 +87,15 @@ const CurtainVeil = () => {
     <AnimatePresence>
       {visible && (
         <>
-          <motion.div style={{ willChange: "transform" }} className="fixed inset-y-0 left-0 w-1/2 bg-background z-[2000] pointer-events-none" initial={{ x: 0 }} exit={{ x: "-100%" }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}>
+          <m.div style={{ willChange: "transform" }} className="fixed inset-y-0 left-0 w-1/2 bg-background z-[2000] pointer-events-none" initial={{ x: 0 }} exit={{ x: "-100%" }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}>
             <div className="absolute inset-0 bg-gradient-to-r from-transparent to-primary/5" />
-          </motion.div>
-          <motion.div style={{ willChange: "transform" }} className="fixed inset-y-0 right-0 w-1/2 bg-background z-[2000] pointer-events-none" initial={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}>
+          </m.div>
+          <m.div style={{ willChange: "transform" }} className="fixed inset-y-0 right-0 w-1/2 bg-background z-[2000] pointer-events-none" initial={{ x: 0 }} exit={{ x: "100%" }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}>
             <div className="absolute inset-0 bg-gradient-to-l from-transparent to-primary/5" />
-          </motion.div>
-          <motion.div style={{ willChange: "opacity, transform" }} className="fixed inset-0 z-[2001] flex items-center justify-center pointer-events-none" exit={{ opacity: 0, scale: 1.5 }} transition={{ duration: 0.5, delay: 0.1 }}>
+          </m.div>
+          <m.div style={{ willChange: "opacity, transform" }} className="fixed inset-0 z-[2001] flex items-center justify-center pointer-events-none" exit={{ opacity: 0, scale: 1.5 }} transition={{ duration: 0.5, delay: 0.1 }}>
             <div className="w-16 h-16 bg-gradient-wine-shift" style={{ WebkitMaskImage: `url(${logo})`, WebkitMaskSize: "contain", WebkitMaskRepeat: "no-repeat", WebkitMaskPosition: "center", maskImage: `url(${logo})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} />
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>
@@ -104,7 +103,7 @@ const CurtainVeil = () => {
 };
 
 const GradientDivider = () => (
-  <motion.div
+  <m.div
     className="w-[1px] h-[100px] mx-auto"
     style={{ background: "linear-gradient(180deg, transparent, hsl(var(--primary)), transparent)" }}
     initial={{ scaleY: 0 }}
@@ -160,7 +159,7 @@ export default function TeachingClient({
   return (
     <div className="relative noise-overlay min-h-screen">
       {/* Scroll Progress Bar */}
-      <motion.div
+      <m.div
         className="fixed top-0 left-0 right-0 h-[1px] md:h-[2px] bg-primary z-[1000] origin-left"
         style={{ scaleX: scrollYProgress, filter: "drop-shadow(0 0 5px hsl(var(--primary)))" }}
       />
@@ -173,7 +172,7 @@ export default function TeachingClient({
       <CurtainVeil />
 
       {/* Hero Ambient Light */}
-      <motion.div 
+      <m.div 
         className="fixed top-0 left-0 w-[1000px] h-[1000px] rounded-full pointer-events-none opacity-20 z-0 transition-opacity duration-1000"
         style={{
           x: springX,
@@ -202,15 +201,17 @@ export default function TeachingClient({
                 : "w-1.5 h-1.5 bg-muted-foreground/30 hover:bg-primary/50"
             }`}
             title={item.label}
+            aria-label={`Scroll to ${item.label}`}
           />
         ))}
       </div>
 
+      <main id="main-content">
       {/* HERO SECTION */}
       <section id="hero" className="min-h-[40vh] flex flex-col items-center justify-center text-center px-6 relative pt-12 pb-0 z-10">
 
 
-        <motion.div
+        <m.div
           className="flex flex-col items-center gap-6 mb-12 relative"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -220,7 +221,6 @@ export default function TeachingClient({
             {/* Logo and Glyphs Row */}
             <div className="relative flex items-center gap-5">
               <span className="relative z-10 text-xl text-primary/60 font-display drop-shadow-[0_0_8px_hsl(var(--primary))]">◈</span>
-              <Image src={logo} alt="" width={128} height={128} priority className="hidden" aria-hidden="true" />
               <div className="relative">
                 <div
                   className="w-[84px] h-[84px] bg-gradient-wine-shift relative z-10"
@@ -241,40 +241,40 @@ export default function TeachingClient({
 
 
           </div>
-        </motion.div>
+        </m.div>
 
         <div className="mb-6 px-2">
-          <h1 className="font-display text-center text-[clamp(1.98rem,7.7vw,7.15rem)] tracking-[3px] sm:tracking-[5px] leading-[1.2]">
+          <h1 className="font-display text-center text-[clamp(1.98rem,7.7vw,7.15rem)] tracking-[3px] sm:tracking-[5px] leading-[1.2] drop-shadow-[0_4px_24px_hsl(var(--primary)/0.2)]">
             {"TEACHING WING".split("").map((letter, i) => (
-              <motion.span
+              <m.span
                 key={i}
-                className="inline-block text-gradient-wine drop-shadow-[0_4px_24px_hsl(var(--primary)/0.2)]"
+                className="inline-block text-gradient-wine"
                 initial={{ y: 120, rotateX: -90, opacity: 0 }}
                 animate={{ y: 0, rotateX: 0, opacity: 1 }}
                 transition={{ duration: 0.8, delay: 2.0 + i * 0.03, ease: [0.22, 1, 0.36, 1] }}
               >
                 {letter === " " ? "\u00A0" : letter}
-              </motion.span>
+              </m.span>
             ))}
           </h1>
         </div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.8, duration: 1 }}
           className="mb-10 w-full flex flex-col items-center"
         >
           <KineticSubtitle />
-          <motion.p 
+          <m.p 
             className="font-body mt-6 max-w-[700px] px-4 text-[clamp(16px,2.4vw,22px)] leading-[2] tracking-wide text-white/90"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 3.2, duration: 0.8 }}
           >
             The teaching wing of the foundation Nandanam Center for Arts conducts classes for Carnatic Vocal and Bharatanatyam, training several aspiring students from all age groups.
-          </motion.p>
-        </motion.div>
+          </m.p>
+        </m.div>
 
 
       </section>
@@ -285,7 +285,7 @@ export default function TeachingClient({
       <section id="dance-wing" ref={danceRef} className="max-w-[1100px] mx-auto px-6 pt-12 pb-12 relative z-10">
 
 
-        <motion.h2
+        <m.h2
           className="font-display text-[clamp(2.2rem,5.4vw,5rem)] tracking-[3px] text-white/90 mb-14"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -293,18 +293,18 @@ export default function TeachingClient({
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
           Bharatanatyam
-        </motion.h2>
+        </m.h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }}>
+          <m.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }}>
             <div className="grid grid-cols-1 gap-6">
               <div><PillarCard icon={<CustomIcons.Grace />} title="About" desc="The dance wing of Nandanam Center for Arts conducts classes for Bharathanatyam, training several aspiring students from all age groups." delay={0} backContent={<div className="w-[84px] h-[84px] sm:w-[120px] sm:h-[120px] bg-gradient-wine-shift relative opacity-80" style={{ WebkitMaskImage: `url(${logo})`, WebkitMaskSize: "contain", WebkitMaskRepeat: "no-repeat", WebkitMaskPosition: "center", maskImage: `url(${logo})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} />} /></div>
               <div><PillarCard icon={<CustomIcons.Eye />} title="Class Timings" desc="Monday: 6:00 – 7:00 PM ◆ Thursday: 6:00 – 7:00 PM" delay={0.15} sanskrit="Class Timings" translit="Mon & Thu · 6:00 – 7:00 PM" /></div>
             </div>
-          </motion.div>
-          <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.4 }}>
+          </m.div>
+          <m.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.4 }}>
             <DynamicRotatingShowcase images={finalDanceImages} type="dance" />
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -314,7 +314,7 @@ export default function TeachingClient({
       <section id="music-wing" ref={musicRef} className="max-w-[1100px] mx-auto px-6 pt-12 pb-12 relative z-10">
 
 
-        <motion.h2
+        <m.h2
           className="font-display text-[clamp(2.2rem,5.4vw,5rem)] tracking-[3px] text-white/90 mb-14 text-right"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -322,18 +322,18 @@ export default function TeachingClient({
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
           Carnatic Music
-        </motion.h2>
+        </m.h2>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
-          <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.3 }} className="order-2 lg:order-1 relative">
+          <m.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.3 }} className="order-2 lg:order-1 relative">
             <DynamicRotatingShowcase images={finalMusicImages} type="music" />
-          </motion.div>
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }} className="order-1 lg:order-2">
+          </m.div>
+          <m.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }} className="order-1 lg:order-2">
             <div className="grid grid-cols-1 gap-6">
               <div><PillarCard icon={<CustomIcons.Resonance />} title="About" desc="The music wing of Nandanam Center for Arts conducts classes for Carnatic vocals, training several aspiring students from all age groups." delay={0} backContent={<div className="w-[84px] h-[84px] sm:w-[120px] sm:h-[120px] bg-gradient-wine-shift relative opacity-80" style={{ WebkitMaskImage: `url(${logo})`, WebkitMaskSize: "contain", WebkitMaskRepeat: "no-repeat", WebkitMaskPosition: "center", maskImage: `url(${logo})`, maskSize: "contain", maskRepeat: "no-repeat", maskPosition: "center" }} />} /></div>
               <div><PillarCard icon={<CustomIcons.Eye />} title="Class Timings" desc="Monday: 7:00 – 7:30 PM ◆ Thursday: 7:00 – 7:30 PM" delay={0.15} sanskrit="Class Timings" translit="Mon & Thu · 7:00 – 7:30 PM" /></div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -342,7 +342,7 @@ export default function TeachingClient({
       {/* CLOSING SECTION */}
       <section className="max-w-[800px] mx-auto px-6 pt-12 pb-8 text-center relative z-10">
         <div className="flex flex-col items-center gap-10">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -351,25 +351,27 @@ export default function TeachingClient({
             <MagneticButton className="px-10 py-5 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-md shadow-[0_0_30px_hsl(var(--primary)/0.15)] flex flex-col items-center z-10">
               <Link href="/leela" className="font-display text-sm tracking-[4px] uppercase text-primary font-semibold">Begin Your Journey</Link>
             </MagneticButton>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="relative group"
           >
-            <motion.div 
+            <m.div 
               className="absolute inset-[0px] bg-primary/0 group-hover:bg-primary/25 rounded-full blur-[20px] pointer-events-none transition-colors duration-500"
             />
             <Link href="/#heritage" className="relative z-10 text-white group-hover:text-primary transition-colors duration-300 uppercase tracking-[4px] text-[10px] md:text-xs font-display flex items-center justify-center py-2 px-6">
               Return to Sanctum
             </Link>
-          </motion.div>
+          </m.div>
         </div>
         
       </section>
+
+      </main>
 
       <SocialSidebar />
 

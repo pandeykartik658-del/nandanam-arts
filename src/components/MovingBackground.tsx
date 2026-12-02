@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const MovingBackground = ({ speed = 1 }: { speed?: number }) => {
   return (
@@ -19,7 +19,7 @@ const MovingBackground = ({ speed = 1 }: { speed?: number }) => {
       />
 
       {/* Ambient wine glow 1 */}
-      <motion.div
+      <m.div
         className="absolute w-[700px] h-[700px] rounded-full"
         style={{
           background: "radial-gradient(circle, hsl(320 55% 45% / 0.12) 0%, transparent 70%)",
@@ -35,7 +35,7 @@ const MovingBackground = ({ speed = 1 }: { speed?: number }) => {
       />
 
       {/* Ambient plum orb */}
-      <motion.div
+      <m.div
         className="absolute w-[500px] h-[500px] rounded-full"
         style={{
           background: "radial-gradient(circle, hsl(280 40% 35% / 0.12) 0%, transparent 65%)",
@@ -52,7 +52,7 @@ const MovingBackground = ({ speed = 1 }: { speed?: number }) => {
       />
 
       {/* Central pulse */}
-      <motion.div
+      <m.div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full"
         style={{
           background: "radial-gradient(circle, hsl(330 35% 20% / 0.2) 0%, transparent 60%)",

@@ -53,6 +53,9 @@ const RotatingShowcase = ({ images, type }: { images: any[]; type: "dance" | "mu
     <motion.div
       ref={containerRef}
       tabIndex={0}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={type === "dance" ? "Bharatanatyam photos" : "Carnatic music photos"}
       onKeyDown={handleKeyDown}
       onMouseMove={handleMouse}
       onMouseLeave={handleLeave}
@@ -127,17 +130,17 @@ const RotatingShowcase = ({ images, type }: { images: any[]; type: "dance" | "mu
           </motion.div>
         </AnimatePresence>
 
-        <button onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-surface flex items-center justify-center text-foreground/50 hover:text-primary transition-all duration-300 hover:scale-110 shadow-lg z-10">
-          <ChevronLeft className="w-5 h-5" />
+        <button type="button" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-surface flex items-center justify-center text-foreground/50 hover:text-primary transition-all duration-300 hover:scale-110 shadow-lg z-10">
+          <ChevronLeft className="w-5 h-5" aria-hidden="true" />
         </button>
-        <button onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-surface flex items-center justify-center text-foreground/50 hover:text-primary transition-all duration-300 hover:scale-110 shadow-lg z-10">
-          <ChevronRight className="w-5 h-5" />
+        <button type="button" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-surface flex items-center justify-center text-foreground/50 hover:text-primary transition-all duration-300 hover:scale-110 shadow-lg z-10">
+          <ChevronRight className="w-5 h-5" aria-hidden="true" />
         </button>
       </div>
 
       <div className="flex justify-center gap-4 mt-6 items-center">
         {images.map((_, i) => (
-          <button key={i} onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }} className="relative h-4 w-4 flex items-center justify-center outline-none group p-2">
+          <button type="button" key={i} aria-label={`Show photo ${i + 1} of ${len}`} aria-current={i === current ? "true" : undefined} onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }} className="relative h-4 w-4 flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full group p-2">
             <div className={`rounded-full transition-all duration-400 ${i === current ? "w-2.5 h-2.5 bg-primary shadow-[0_0_10px_hsl(var(--primary))]" : "w-1.5 h-1.5 bg-muted-foreground/30 group-hover:bg-primary/50 group-hover:scale-125"}`} />
           </button>
         ))}

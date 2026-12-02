@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 
 const defaultWords = ["Discipline", "Devotion", "Expression", "Rhythm", "Grace"];
@@ -16,7 +16,7 @@ const KineticSubtitle = ({ words = defaultWords }: { words?: string[] }) => {
   return (
     <div className="relative inline-flex items-center justify-center w-full">
       <AnimatePresence mode="wait">
-        <motion.span
+        <m.span
           key={index}
           initial={{ opacity: 0, y: 15, filter: "blur(2px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -25,7 +25,7 @@ const KineticSubtitle = ({ words = defaultWords }: { words?: string[] }) => {
           className="font-display tracking-[6px] uppercase text-sm md:text-base text-primary/70 block text-center"
         >
           {words[index]}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
     </div>
   );

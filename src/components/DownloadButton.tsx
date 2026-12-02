@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import MagneticButton from "./MagneticButton";
 
 const DownloadButton = () => {
@@ -22,7 +22,7 @@ const DownloadButton = () => {
 
   return (
     <MagneticButton>
-      <motion.button
+      <m.button
         onClick={handleDownload}
         whileHover={{ scale: 1.05, boxShadow: "0 0 40px hsl(39 68% 65% / 0.3)" }}
         whileTap={{ scale: 0.95 }}
@@ -34,7 +34,7 @@ const DownloadButton = () => {
           <line x1="12" y1="15" x2="12" y2="3" />
         </svg>
         Download Page
-      </motion.button>
+      </m.button>
     </MagneticButton>
   );
 };

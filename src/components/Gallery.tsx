@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { m, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
 
 const galleryItems = [
@@ -60,7 +60,7 @@ const Gallery = () => {
   return (
     <div ref={containerRef} className="py-24 overflow-hidden">
       {/* Section header */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -76,12 +76,12 @@ const Gallery = () => {
         <p className="text-muted-foreground mt-4 max-w-md mx-auto">
           A curated journey through the pillars of classical Indian dance tradition.
         </p>
-      </motion.div>
+      </m.div>
 
       {/* Horizontal scrolling gallery */}
-      <motion.div style={{ x }} className="flex gap-6 px-6 will-change-transform">
+      <m.div style={{ x }} className="flex gap-6 px-6 will-change-transform">
         {galleryItems.map((item, i) => (
-          <motion.div
+          <m.div
             key={item.id}
             initial={{ opacity: 0, y: 60, rotateY: -15 }}
             whileInView={{ opacity: 1, y: 0, rotateY: 0 }}
@@ -98,7 +98,7 @@ const Gallery = () => {
             <div className="absolute inset-0 bg-card/80 backdrop-blur-sm" />
 
             {/* Animated border */}
-            <motion.div
+            <m.div
               className="absolute inset-0 rounded-2xl"
               style={{
                 border: "1px solid transparent",
@@ -115,13 +115,13 @@ const Gallery = () => {
             {/* Content */}
             <div className="relative z-10 p-8 h-[320px] flex flex-col justify-between">
               <div>
-                <motion.span
+                <m.span
                   className="text-xs font-mono text-primary uppercase tracking-widest"
                   animate={{ letterSpacing: activeId === item.id ? "0.2em" : "0.1em" }}
                   transition={{ duration: 0.3 }}
                 >
                   {item.category}
-                </motion.span>
+                </m.span>
                 <h3 className="text-xl font-bold font-display mt-3 text-foreground group-hover:text-primary transition-colors duration-300">
                   {item.title}
                 </h3>
@@ -131,24 +131,24 @@ const Gallery = () => {
               </div>
 
               {/* Animated arrow */}
-              <motion.div
+              <m.div
                 className="flex items-center gap-2 text-primary text-sm font-medium"
                 initial={{ x: 0 }}
                 animate={{ x: activeId === item.id ? 8 : 0 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
               >
                 <span>Explore</span>
-                <motion.span
+                <m.span
                   animate={{ x: activeId === item.id ? 4 : 0 }}
                   transition={{ type: "spring", stiffness: 400, damping: 15 }}
                 >
                   →
-                </motion.span>
-              </motion.div>
+                </m.span>
+              </m.div>
             </div>
 
             {/* Decorative corner element */}
-            <motion.div
+            <m.div
               className="absolute top-4 right-4 w-8 h-8 border-t border-r border-primary/20 rounded-tr-lg"
               animate={{
                 borderColor: activeId === item.id ? "hsl(39 68% 65% / 0.5)" : "hsl(39 68% 65% / 0.2)",
@@ -156,7 +156,7 @@ const Gallery = () => {
               }}
               transition={{ duration: 0.3 }}
             />
-            <motion.div
+            <m.div
               className="absolute bottom-4 left-4 w-8 h-8 border-b border-l border-primary/20 rounded-bl-lg"
               animate={{
                 borderColor: activeId === item.id ? "hsl(39 68% 65% / 0.5)" : "hsl(39 68% 65% / 0.2)",
@@ -164,26 +164,26 @@ const Gallery = () => {
               }}
               transition={{ duration: 0.3 }}
             />
-          </motion.div>
+          </m.div>
         ))}
-      </motion.div>
+      </m.div>
 
       {/* Scroll indicator */}
-      <motion.div
+      <m.div
         className="flex justify-center mt-10 gap-2"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
       >
         {galleryItems.map((_, i) => (
-          <motion.div
+          <m.div
             key={i}
             className="w-2 h-2 rounded-full bg-primary/30"
             animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.7, 0.3] }}
             transition={{ duration: 2, delay: i * 0.3, repeat: Infinity }}
           />
         ))}
-      </motion.div>
+      </m.div>
     </div>
   );
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { ReactNode } from "react";
 
 interface PageVeilTransitionProps {
@@ -11,7 +11,7 @@ interface PageVeilTransitionProps {
 const PageVeilTransition = ({ children, pageKey }: PageVeilTransitionProps) => {
   return (
     <AnimatePresence mode="wait">
-      <motion.div
+      <m.div
         key={pageKey}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -21,7 +21,7 @@ const PageVeilTransition = ({ children, pageKey }: PageVeilTransitionProps) => {
         className="w-full min-h-screen"
       >
         {children}
-      </motion.div>
+      </m.div>
     </AnimatePresence>
   );
 };

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useEffect, useState } from "react";
 
 interface PetalsProps {
@@ -28,7 +28,7 @@ const Petals = ({ count = 6, slow = false }: PetalsProps) => {
   return (
     <div className="fixed inset-0 pointer-events-none z-[20] overflow-hidden" aria-hidden="true">
       {petals.map((petal) => (
-        <motion.div
+        <m.div
           key={petal.id}
           className="absolute top-[-10%] w-5 h-5 bg-primary/30 rounded-[100%_0_100%_0] shadow-[0_0_15px_hsl(320,55%,55%,0.2)]"
           initial={{ y: "-10vh", x: 0, rotate: 0, opacity: 0 }}
